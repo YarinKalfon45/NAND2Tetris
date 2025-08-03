@@ -1,0 +1,161 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Mux16.hdl
+/**
+ * 16-bit multiplexor: 
+ * for i = 0, ..., 15:
+ * if (sel = 0) out[i] = a[i], else out[i] = b[i]
+ */
+CHIP Mux16 {
+    IN a[16], b[16], sel;
+    OUT out[16];
+
+    PARTS:
+    // Not select
+    Nand(a=sel , b=sel , out=notsel );
+
+    // Bit 0
+    Nand(a=a[0], b=notsel, out=tmp1);
+    Nand(a=tmp1, b=tmp1, out=out1);
+    Nand(a=b[0], b=sel, out=tmp2);
+    Nand(a=tmp2, b=tmp2, out=out2);
+    Nand(a=out1, b=out1, out=f1);
+    Nand(a=out2, b=out2, out=f2);
+    Nand(a=f1, b=f2, out=out[0]);
+
+    // Bit 1
+    Nand(a=a[1], b=notsel, out=tmp3);
+    Nand(a=tmp3, b=tmp3, out=out3);
+    Nand(a=b[1], b=sel, out=tmp4);
+    Nand(a=tmp4, b=tmp4, out=out4);
+    Nand(a=out3, b=out3, out=f3);
+    Nand(a=out4, b=out4, out=f4);
+    Nand(a=f3, b=f4, out=out[1]);
+
+    // Bit 2
+    Nand(a=a[2], b=notsel, out=tmp5);
+    Nand(a=tmp5, b=tmp5, out=out5);
+    Nand(a=b[2], b=sel, out=tmp6);
+    Nand(a=tmp6, b=tmp6, out=out6);
+    Nand(a=out5, b=out5, out=f5);
+    Nand(a=out6, b=out6, out=f6);
+    Nand(a=f5, b=f6, out=out[2]);
+
+    // Bit 3
+    Nand(a=a[3], b=notsel, out=tmp7);
+    Nand(a=tmp7, b=tmp7, out=out7);
+    Nand(a=b[3], b=sel, out=tmp8);
+    Nand(a=tmp8, b=tmp8, out=out8);
+    Nand(a=out7, b=out7, out=f7);
+    Nand(a=out8, b=out8, out=f8);
+    Nand(a=f7, b=f8, out=out[3]);
+
+    // Bit 4
+    Nand(a=a[4], b=notsel, out=tmp9);
+    Nand(a=tmp9, b=tmp9, out=out9);
+    Nand(a=b[4], b=sel, out=tmp10);
+    Nand(a=tmp10, b=tmp10, out=out10);
+    Nand(a=out9, b=out9, out=f9);
+    Nand(a=out10, b=out10, out=f10);
+    Nand(a=f9, b=f10, out=out[4]);
+
+    // Bit 5
+    Nand(a=a[5], b=notsel, out=tmp11);
+    Nand(a=tmp11, b=tmp11, out=out11);
+    Nand(a=b[5], b=sel, out=tmp12);
+    Nand(a=tmp12, b=tmp12, out=out12);
+    Nand(a=out11, b=out11, out=f11);
+    Nand(a=out12, b=out12, out=f12);
+    Nand(a=f11, b=f12, out=out[5]);
+
+    // Bit 6
+    Nand(a=a[6], b=notsel, out=tmp13);
+    Nand(a=tmp13, b=tmp13, out=out13);
+    Nand(a=b[6], b=sel, out=tmp14);
+    Nand(a=tmp14, b=tmp14, out=out14);
+    Nand(a=out13, b=out13, out=f13);
+    Nand(a=out14, b=out14, out=f14);
+    Nand(a=f13, b=f14, out=out[6]);
+
+    // Bit 7
+    Nand(a=a[7], b=notsel, out=tmp15);
+    Nand(a=tmp15, b=tmp15, out=out15);
+    Nand(a=b[7], b=sel, out=tmp16);
+    Nand(a=tmp16, b=tmp16, out=out16);
+    Nand(a=out15, b=out15, out=f15);
+    Nand(a=out16, b=out16, out=f16);
+    Nand(a=f15, b=f16, out=out[7]);
+
+    // Bit 8
+    Nand(a=a[8], b=notsel, out=tmp17);
+    Nand(a=tmp17, b=tmp17, out=out17);
+    Nand(a=b[8], b=sel, out=tmp18);
+    Nand(a=tmp18, b=tmp18, out=out18);
+    Nand(a=out17, b=out17, out=f17);
+    Nand(a=out18, b=out18, out=f18);
+    Nand(a=f17, b=f18, out=out[8]);
+
+    // Bit 9
+    Nand(a=a[9], b=notsel, out=tmp19);
+    Nand(a=tmp19, b=tmp19, out=out19);
+    Nand(a=b[9], b=sel, out=tmp20);
+    Nand(a=tmp20, b=tmp20, out=out20);
+    Nand(a=out19, b=out19, out=f19);
+    Nand(a=out20, b=out20, out=f20);
+    Nand(a=f19, b=f20, out=out[9]);
+
+    // Bit 10
+    Nand(a=a[10], b=notsel, out=tmp21);
+    Nand(a=tmp21, b=tmp21, out=out21);
+    Nand(a=b[10], b=sel, out=tmp22);
+    Nand(a=tmp22, b=tmp22, out=out22);
+    Nand(a=out21, b=out21, out=f21);
+    Nand(a=out22, b=out22, out=f22);
+    Nand(a=f21, b=f22, out=out[10]);
+
+    // Bit 11
+    Nand(a=a[11], b=notsel, out=tmp23);
+    Nand(a=tmp23, b=tmp23, out=out23);
+    Nand(a=b[11], b=sel, out=tmp24);
+    Nand(a=tmp24, b=tmp24, out=out24);
+    Nand(a=out23, b=out23, out=f23);
+    Nand(a=out24, b=out24, out=f24);
+    Nand(a=f23, b=f24, out=out[11]);
+
+    // Bit 12
+    Nand(a=a[12], b=notsel, out=tmp25);
+    Nand(a=tmp25, b=tmp25, out=out25);
+    Nand(a=b[12], b=sel, out=tmp26);
+    Nand(a=tmp26, b=tmp26, out=out26);
+    Nand(a=out25, b=out25, out=f25);
+    Nand(a=out26, b=out26, out=f26);
+    Nand(a=f25, b=f26, out=out[12]);
+
+    // Bit 13
+    Nand(a=a[13], b=notsel, out=tmp27);
+    Nand(a=tmp27, b=tmp27, out=out27);
+    Nand(a=b[13], b=sel, out=tmp28);
+    Nand(a=tmp28, b=tmp28, out=out28);
+    Nand(a=out27, b=out27, out=f27);
+    Nand(a=out28, b=out28, out=f28);
+    Nand(a=f27, b=f28, out=out[13]);
+
+    // Bit 14
+    Nand(a=a[14], b=notsel, out=tmp29);
+    Nand(a=tmp29, b=tmp29, out=out29);
+    Nand(a=b[14], b=sel, out=tmp30);
+    Nand(a=tmp30, b=tmp30, out=out30);
+    Nand(a=out29, b=out29, out=f29);
+    Nand(a=out30, b=out30, out=f30);
+    Nand(a=f29, b=f30, out=out[14]);
+
+    // Bit 15
+    Nand(a=a[15], b=notsel, out=tmp31);
+    Nand(a=tmp31, b=tmp31, out=out31);
+    Nand(a=b[15], b=sel, out=tmp32);
+    Nand(a=tmp32, b=tmp32, out=out32);
+    Nand(a=out31, b=out31, out=f31);
+    Nand(a=out32, b=out32, out=f32);
+    Nand(a=f31, b=f32, out=out[15]);
+}
